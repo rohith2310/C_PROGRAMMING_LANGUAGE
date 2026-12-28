@@ -20,16 +20,16 @@ int main()
 	for(int i=0;i<size;i++)
 	{
 		if(arr[i]>largest)
+		{
+			second_largest = largest;
 			largest=arr[i];
-	}
-	for(int i=0;i<size;i++)
-    {
-        if(arr[i]>second_largest && arr[i]<largest)
-            second_largest=arr[i];
-    }
-	for(int i=0;i<size;i++)
-    {
-        if(arr[i]>third_largest && arr[i]<second_largest)
+		}
+		else if(arr[i]>second_largest && arr[i]!=largest)
+		{
+			third_largest=second_largest;
+			second_largest=arr[i];
+		}
+		else if(arr[i]>third_largest && arr[i]!=second_largest)
             third_largest=arr[i];
     }
 	printf("largest=%d second_largest=%d third_largest=%d",largest,second_largest,third_largest);
